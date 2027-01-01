@@ -1,0 +1,19 @@
+#!/bin/sh
+#
+# Yoosee SC-B3 pan/tilt head: the ptz.head* keys of majestic.yaml. A key that
+# is already set is left alone. OpenIPC/firmware#3149.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# +pan turns the view right, +tilt up
+		fill headPanLeft false
+		fill headTiltUp true
+		# 2 ms a micro-step, the rate both axes were moved at
+		fill headPanSpeed 62
+		fill headTiltSpeed 62
+		;;
+esac
